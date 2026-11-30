@@ -1,5 +1,5 @@
 // Lab 7: Campus Cafe page (index.html). Test after each step.
-// If you use an AI tool, describe how you used it in a comment here.
+// If you use an AI tool, describe how you used it in a comment here. (I used ChatGPT to check if I met all the requirements for the lab. If there was a section where my code was not working, I asked it to help me understand what I did wrong.)
 
 // PART B: CHANGE THE PAGE
 // - Set the h1 (#pageTitle) text to a title of your choice.
@@ -57,13 +57,16 @@ function priceLabel(price) {
     }
 }
 
+// Keeping track of saved items.
+const savedItems = [];
+
 // - cardHTML(item): returns the HTML for one card
 //   (col-12 md:col-6 lg:col-4, card h-100, card-body).
 //   It shows title, category, priceLabel(price) and a Save button with
 //   class "save-btn", a data-id, and aria-pressed="false".
 function cardHTML(item) {
     return `
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 md:col-6 lg:col-4">
             <div class="card h-100">
                 <div class="card-body">
                     <h5>${item.title}</h5>
@@ -85,26 +88,24 @@ tourList.innerHTML = items.map(cardHTML).join("");
 
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
-const savedItems = [];
-
 tourList.addEventListener("click", function(event) {
-    if (event.target.classList.contains("save-btn")) {
-        const button = event.target;
+    const button = event.target.closest(".save-btn");
+
+    if (button) {
         const id = Number(button.dataset.id);
 
-        button.classList.toggle("is-saved");
-
-        if (button.classList.contains("is-saved")) {
-            button.textContent = "Saved";
-            button.setAttribute("aria-pressed", "true");
-            savedItems.push(id);
-        } else {
-            button.textContent = "Save";
-            button.setAttribute("aria-pressed", "false");
-
+        if (savedItems.includes(id)) {
             const index = savedItems.indexOf(id);
             savedItems.splice(index, 1);
+        } else {
+            savedItems.push(id);
         }
+
+        button.classList.toggle("is-saved", savedItems.includes(id));
+
+        button.textContent = savedItems.includes(id) ? "Saved" : "Save";
+
+        button.setAttribute("aria-pressed", savedItems.includes(id));
 
         document.querySelector("#savedCount").textContent = savedItems.length;
     }
