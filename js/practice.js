@@ -66,3 +66,4 @@ function totalPrice(items) {
 }
 
 show(`Total price: $${totalPrice(items)}`);
+
