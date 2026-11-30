@@ -58,18 +58,107 @@ function priceLabel(price) {
 }
 
 // - cardHTML(item): returns the HTML for one card
-
-
 //   (col-12 md:col-6 lg:col-4, card h-100, card-body).
 //   It shows title, category, priceLabel(price) and a Save button with
 //   class "save-btn", a data-id, and aria-pressed="false".
+function cardHTML(item) {
+    return `
+        <div class="col-12 md:col-6 lg:col-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>${item.title}</h5>
+                    <p>${item.category}</p>
+                    <p>${priceLabel(item.price)}</p>
+                    <button class="save-btn" data-id="${item.id}" aria-pressed="false">
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+
 // - Draw the cards into #tourList with map and join.
+const tourList = document.querySelector("#tourList");
+tourList.innerHTML = items.map(cardHTML).join("");
+
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
+const savedItems = [];
+
+tourList.addEventListener("click", function(event) {
+    if (event.target.classList.contains("save-btn")) {
+        const button = event.target;
+        const id = Number(button.dataset.id);
+
+        button.classList.toggle("is-saved");
+
+        if (button.classList.contains("is-saved")) {
+            button.textContent = "Saved";
+            button.setAttribute("aria-pressed", "true");
+            savedItems.push(id);
+        } else {
+            button.textContent = "Save";
+            button.setAttribute("aria-pressed", "false");
+
+            const index = savedItems.indexOf(id);
+            savedItems.splice(index, 1);
+        }
+
+        document.querySelector("#savedCount").textContent = savedItems.length;
+    }
+});
 
 // PART D: FILTER AND SEARCH
 // - Two state variables: activeCategory and query.
+let activeCategory = "All";
+let query = "";
+
 // - One update() function: filter the items, draw them, update #count.
+function update() {
+    const filteredItems = items.filter(function(item) {
+        const matchesCategory = activeCategory === "All" || item.category === activeCategory;
+        const matchesSearch = item.title.toLowerCase().includes(query.toLowerCase());
+
+        return matchesCategory && matchesSearch;
+    });
+
+    tourList.innerHTML = filteredItems.map(cardHTML).join("");
+
+    if (filteredItems.length === 0) {
+        tourList.innerHTML = "<p>No items found.</p>";
+    }
+
+    document.querySelector("#count").textContent =
+        "Showing " + filteredItems.length + " of " + items.length + " items";
+}
+
 // - Category buttons (.filter-btn) set activeCategory, move is-active and aria-pressed.
+document.querySelectorAll(".filter-btn").forEach(function(button) {
+    button.addEventListener("click", function() {
+        activeCategory = button.dataset.category;
+
+        document.querySelectorAll(".filter-btn").forEach(function(btn) {
+            btn.classList.remove("is-active");
+            btn.setAttribute("aria-pressed", "false");
+        });
+
+        button.classList.add("is-active");
+        button.setAttribute("aria-pressed", "true");
+
+        update();
+    });
+});
+
 // - #searchBox (input event) sets query. Ignore capital letters.
+const searchBox = document.querySelector("#searchBox");
+
+searchBox.addEventListener("input", function() {
+    query = searchBox.value.toLowerCase();
+    update();
+});
+
 // - #count shows "Showing 3 of 8 items". If nothing matches, show a message.
+
+update();
