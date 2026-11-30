@@ -63,7 +63,7 @@ function priceLabel(price) {
 //   class "save-btn", a data-id, and aria-pressed="false".
 function cardHTML(item) {
     return `
-        <div class="col-12 md:col-6 lg:col-4">
+        <div class="col-12 col-md-6 col-lg-4">
             <div class="card h-100">
                 <div class="card-body">
                     <h5>${item.title}</h5>
