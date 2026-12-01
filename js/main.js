@@ -2,13 +2,13 @@
 // If you use an AI tool, describe how you used it in a comment here. (I used ChatGPT to check if I met all the requirements for the lab. If there was a section where my code was not working, I asked it to help me understand what I did wrong.)
 
 // PART B: CHANGE THE PAGE
-// - Set the h1 (#pageTitle) text to a title of your choice.
+// - Setting the h1 (#pageTitle) text to a title
 const pageTitle = document.querySelector("#pageTitle");
 pageTitle.textContent = "Campus Cafe Menu";
 
 // - Hide note button (#noteBtn): toggle the class d-none on #note,
 //   change the button text between "Hide note" and "Show note",
-//   and update aria-expanded.
+//   and update aria-expanded. 
 const noteBtn = document.querySelector("#noteBtn");
 const note = document.querySelector("#note");
 
